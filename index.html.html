@@ -1,0 +1,311 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink:      #0E2B24;
+    --surface:  #143529;
+    --brass:    #C89B3C;
+    --brass-dim:#8A6E2C;
+    --ivory:    #F2EADB;
+    --sage:     #8FA79B;
+    --oxblood:  #A8402F;
+    --rule:     rgba(200,155,60,.22);
+    --hair:     rgba(242,234,219,.08);
+
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body:    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--ink); }
+
+  .sheet {
+    counter-reset: total;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--body);
+    font-size: 15px; line-height: 1.4;
+    max-width: 560px; margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 34px;
+  }
+
+  /* ------------------------------------------------------------- header */
+  .head {
+    padding: 18px 18px 15px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .head-top { display: flex; align-items: center; gap: 15px; }
+  .lamp { flex: 0 0 auto; width: 88px; height: 60px; display: block; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--sage);
+  }
+  .date-line {
+    font-family: var(--display);
+    font-size: 25px; font-weight: 600; line-height: 1.05;
+    margin: 3px 0 0;
+  }
+  .live {
+    font-family: var(--mono); font-size: 12px; color: var(--brass);
+    margin-top: 4px;
+  }
+  .live:empty { display: none; }
+
+  /* ------------------------------------------------------------- months */
+  .month { counter-reset: done; }
+  .month-head { display: flex; align-items: center; gap: 9px; padding: 24px 18px 9px; }
+  .month-name { font-family: var(--display); font-size: 17px; font-weight: 600; }
+  .month-sub {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--sage); margin-top: 2px;
+  }
+  .now-pill {
+    font-family: var(--mono); font-size: 9px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink); background: var(--brass);
+    padding: 3px 7px; border-radius: 2px;
+  }
+  .month-rule { height: 1px; background: var(--rule); margin: 0 18px; }
+
+  /* -------------------------------------------------------------- items */
+  .item {
+    display: flex; align-items: flex-start; gap: 14px;
+    min-height: 52px; padding: 14px 18px;
+    border-bottom: 1px solid var(--hair);
+    cursor: pointer;
+  }
+  .item:active { background: var(--surface); }
+
+  .cb {
+    appearance: none; -webkit-appearance: none;
+    flex: 0 0 auto; width: 23px; height: 23px; margin: 1px 0 0;
+    border: 1.5px solid var(--sage); border-radius: 3px;
+    background-color: transparent;
+    background-repeat: no-repeat; background-position: center;
+    background-size: 15px 15px;
+    transition: background-color .18s ease, border-color .18s ease;
+  }
+  .cb:checked {
+    counter-increment: done total;
+    border-color: var(--brass);
+    background-color: var(--brass);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.4l3.7 3.7L14.5 5.6' fill='none' stroke='%230E2B24' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .cb:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .body-col { flex: 1 1 auto; min-width: 0; }
+  .text { display: block; transition: color .18s ease; }
+  .cb:checked ~ .body-col .text {
+    color: var(--sage); opacity: .7;
+    text-decoration: line-through; text-decoration-color: var(--brass-dim);
+  }
+  .note {
+    display: block; margin-top: 4px;
+    font-family: var(--mono); font-size: 11px; color: var(--brass-dim);
+  }
+  .cb:checked ~ .body-col .note { opacity: .5; }
+
+  /* ------------------------------------------------------- month tally */
+  .tally {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--sage);
+    padding: 11px 18px 0;
+  }
+  .tally .n { color: var(--brass); }
+  .tally .n::before { content: counter(done); }
+
+  /* -------------------------------------------------------- grand total */
+  .grand {
+    margin: 30px 18px 0; padding: 16px 0 0;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 13px; color: var(--ivory);
+  }
+  .grand .n { color: var(--brass); font-size: 20px; }
+  .grand .n::before { content: counter(total); }
+
+  .foot {
+    margin: 14px 18px 0;
+    font-size: 12px; line-height: 1.5; color: var(--sage);
+  }
+  .foot p { margin: 0 0 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="head">
+    <div class="head-top">
+      <svg class="lamp" viewBox="0 0 88 60" aria-hidden="true">
+        <g fill="#C89B3C">
+          <path d="M12 30c0-5 5-6 5-11 3 3 5 6 5 11a5 5 0 0 1-10 0z"/>
+          <path d="M30 27c0-6 6-7 6-13 4 4 6 7 6 13a6 6 0 0 1-12 0z"/>
+          <path d="M48 27c0-6 6-7 6-13 4 4 6 7 6 13a6 6 0 0 1-12 0z"/>
+          <path d="M66 30c0-5 5-6 5-11 3 3 5 6 5 11a5 5 0 0 1-10 0z"/>
+        </g>
+        <g fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round">
+          <path d="M6 39h76c-2 7-9 11-19 11H25C15 50 8 46 6 39z"/>
+          <path d="M44 50v5"/><path d="M30 58h28"/>
+        </g>
+      </svg>
+      <div>
+        <div class="eyebrow">Amila &middot; homecoming</div>
+        <h1 class="date-line">Sunday 29 Nov</h1>
+        <div class="live" id="live"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="month" data-m="7">
+    <div class="month-head">
+      <div><div class="month-name">August</div><div class="month-sub">Lock the prices</div></div>
+    </div>
+    <div class="month-rule"></div>
+    <label class="item"><input class="cb" type="checkbox" data-id="a1"><span class="body-col"><span class="text">Get Ovine Flora&rsquo;s written quote, item by item</span><span class="note">Nothing is priced yet</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a2"><span class="body-col"><span class="text">Pay Ovine Flora&rsquo;s advance and lock the date</span><span class="note">The date is not held until you pay</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a3"><span class="body-col"><span class="text">Confirm Nilawin&rsquo;s per-plate rate and minimum count</span><span class="note">This decides your biggest bill</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a4"><span class="body-col"><span class="text">Confirm Nilawin&rsquo;s corkage rule</span><span class="note">Ask before buying any drinks</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a5"><span class="body-col"><span class="text">Get Chandula Amali&rsquo;s full price, and settle Amma&rsquo;s 2,500</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a6"><span class="body-col"><span class="text">Get the Photography Silver inclusions in writing</span><span class="note">Hours, video, drone, album pages</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a7"><span class="body-col"><span class="text">Confirm the DJ&rsquo;s equipment list and the extras</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a8"><span class="body-col"><span class="text">Fix the wedding date and get the nekath times</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a9"><span class="body-col"><span class="text">Agree a headcount limit for both events</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a10"><span class="body-col"><span class="text">Give notice to the registrar of marriages</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="a11"><span class="body-col"><span class="text">Choose the tailor and start both groom&rsquo;s outfits</span><span class="note">Tailoring needs 4&ndash;6 weeks</span></span></label>
+    <div class="tally"><span class="n"></span> of 11 ticked</div>
+  </section>
+
+  <section class="month" data-m="8">
+    <div class="month-head">
+      <div><div class="month-name">September</div><div class="month-sub">Order and print</div></div>
+    </div>
+    <div class="month-rule"></div>
+    <label class="item"><input class="cb" type="checkbox" data-id="s1"><span class="body-col"><span class="text">Finish both guest lists with addresses</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s2"><span class="body-col"><span class="text">Get quotes from two or three card printers</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s3"><span class="body-col"><span class="text">Approve the card proof</span><span class="note">Check every name, date and time twice</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s4"><span class="body-col"><span class="text">Print the wedding cards</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s5"><span class="body-col"><span class="text">Order the cake boxes</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s6"><span class="body-col"><span class="text">Order the wedding cake</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s7"><span class="body-col"><span class="text">Confirm the homecoming cake sits inside Ovine Flora&rsquo;s price</span><span class="note">So you don&rsquo;t pay for it twice</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s8"><span class="body-col"><span class="text">Give measurements and do the first fitting</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s9"><span class="body-col"><span class="text">Decide whether to buy or hire the jewellery</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s10"><span class="body-col"><span class="text">Get the ring sizes measured and order the rings</span><span class="note">Measured, not guessed</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s11"><span class="body-col"><span class="text">Book the hotel room for the wedding night</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="s12"><span class="body-col"><span class="text">Book the bridal car and the groom&rsquo;s party vehicles</span></span></label>
+    <div class="tally"><span class="n"></span> of 12 ticked</div>
+  </section>
+
+  <section class="month" data-m="9">
+    <div class="month-head">
+      <div><div class="month-name">October</div><div class="month-sub">Confirm and collect</div></div>
+    </div>
+    <div class="month-rule"></div>
+    <label class="item"><input class="cb" type="checkbox" data-id="o1"><span class="body-col"><span class="text">Start handing out the wedding cards</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o2"><span class="body-col"><span class="text">Do the makeup and dressing trial</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o3"><span class="body-col"><span class="text">Do the Nilawin menu tasting</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o4"><span class="body-col"><span class="text">Confirm the poruwa items with the poruwa master</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o5"><span class="body-col"><span class="text">Buy the exchange gifts and the parents&rsquo; gifts</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o6"><span class="body-col"><span class="text">Collect the jewellery and keep the receipts</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o7"><span class="body-col"><span class="text">Final fitting and alterations</span><span class="note">Keep 2 weeks spare for corrections</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o8"><span class="body-col"><span class="text">Buy the drinks, ice and mixers</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o9"><span class="body-col"><span class="text">Settle the bridesmaids&rsquo; and best man&rsquo;s attire</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o10"><span class="body-col"><span class="text">Give the song list to Darshana</span><span class="note">Include the songs you don&rsquo;t want</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="o11"><span class="body-col"><span class="text">Give the must-have shot list to Asanka</span><span class="note">Name the elders who must be photographed</span></span></label>
+    <div class="tally"><span class="n"></span> of 11 ticked</div>
+  </section>
+
+  <section class="month" data-m="10">
+    <div class="month-head">
+      <div><div class="month-name">November</div><div class="month-sub">Count, confirm, pay</div></div>
+    </div>
+    <div class="month-rule"></div>
+    <label class="item"><input class="cb" type="checkbox" data-id="n1"><span class="body-col"><span class="text">Give the final guest count to Nilawin</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n2"><span class="body-col"><span class="text">Finish the RSVP follow-ups</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n3"><span class="body-col"><span class="text">Fix the table plan and the head table seating</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n4"><span class="body-col"><span class="text">Get every vendor&rsquo;s arrival time in writing</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n5"><span class="body-col"><span class="text">Print the timeline for the DJ, photographer, decorator and MC</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n6"><span class="body-col"><span class="text">Arrange all the balances</span><span class="note">DJ 30,000 &middot; Photography 115,000 &middot; plus the rest</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n7"><span class="body-col"><span class="text">Collect both of the groom&rsquo;s outfits</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n8"><span class="body-col"><span class="text">Pack the emergency kit and the hotel bag</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n9"><span class="body-col"><span class="text">Name who holds the gifts, cash box and jewellery</span><span class="note">One trusted person only</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n10"><span class="body-col"><span class="text">Haircut</span><span class="note">Three or four days before, not on the day</span></span></label>
+    <label class="item"><input class="cb" type="checkbox" data-id="n11"><span class="body-col"><span class="text">29 Nov &mdash; hand this list to someone else and enjoy it</span></span></label>
+    <div class="tally"><span class="n"></span> of 11 ticked</div>
+  </section>
+
+  <div class="grand"><span class="n"></span> of 45 ticked</div>
+  <div class="foot">
+    <p>Tap a line to tick it.</p>
+    <p id="saveNote">Ticks stay while this page is open.</p>
+  </div>
+
+</div>
+
+<script>
+/* Everything above works with no JavaScript. This only adds the countdown,
+   the "Now" marker on the current month, and saved ticks where the
+   browser allows it. */
+(function () {
+  var KEY = 'amila_wedding_ticks_v2';
+  var boxes = [].slice.call(document.querySelectorAll('.cb'));
+
+  function store() {
+    try {
+      if (typeof window.storage !== 'undefined' && window.storage) {
+        return {
+          get: function () { return window.storage.get(KEY, false).then(function (r) { return r && r.value; }); },
+          set: function (v) { return window.storage.set(KEY, v, false); }
+        };
+      }
+    } catch (e) {}
+    try {
+      var t = '__t'; window.localStorage.setItem(t, '1'); window.localStorage.removeItem(t);
+      return {
+        get: function () { return Promise.resolve(window.localStorage.getItem(KEY)); },
+        set: function (v) { window.localStorage.setItem(KEY, v); return Promise.resolve(); }
+      };
+    } catch (e) {}
+    return null;
+  }
+
+  var s = store();
+
+  if (s) {
+    document.getElementById('saveNote').textContent =
+      'Ticks are saved, so you can close this and come back.';
+    s.get().then(function (raw) {
+      if (!raw) return;
+      var on = JSON.parse(raw) || {};
+      boxes.forEach(function (b) { if (on[b.dataset.id]) b.checked = true; });
+    }).catch(function () {});
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var on = {};
+        boxes.forEach(function (x) { if (x.checked) on[x.dataset.id] = 1; });
+        try { s.set(JSON.stringify(on)); } catch (e) {}
+      });
+    });
+  }
+
+  var days = Math.ceil((new Date(2026, 10, 29) - new Date()) / 86400000);
+  var live = document.getElementById('live');
+  if (days > 1) { live.textContent = days + ' days to go'; }
+  else if (days === 1) { live.textContent = 'Tomorrow'; }
+  else if (days === 0) { live.textContent = 'Today'; }
+
+  var now = new Date().getMonth();
+  var sec = document.querySelector('.month[data-m="' + now + '"] .month-head');
+  if (sec) {
+    var pill = document.createElement('span');
+    pill.className = 'now-pill';
+    pill.textContent = 'Now';
+    sec.appendChild(pill);
+  }
+})();
+</script>
